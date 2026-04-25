@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAtom } from 'jotai';
 import { addParticipantsAtom } from '../store/atom';
 import { Plus, X, ArrowRight } from 'lucide-react';
+import NetflixBackground from '../components/NetflixBackground';
 
 export default function RegistrationScreen() {
   const [, setParticipantsState] = useAtom(addParticipantsAtom);
@@ -37,6 +38,7 @@ export default function RegistrationScreen() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[100dvh] px-4 py-12">
+      <NetflixBackground />
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

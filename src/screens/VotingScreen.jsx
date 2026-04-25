@@ -13,8 +13,22 @@ export default function VotingScreen() {
     nextParticipant();
   };
 
+  const getMusicPath = (genre) => {
+    switch(genre) {
+      case 'Action': return '/genremusic/action.mp3';
+      case 'Sci-Fi': return '/genremusic/scifi.mp3';
+      case 'Horror': return '/genremusic/horror.mp3';
+      case 'Comedy': return '/genremusic/comedy.mp3';
+      case 'Drama': return '/genremusic/drama.mp3';
+      case 'Romance': return '/genremusic/romance.mp3';
+      case 'Rom-Coms': return '/genremusic/romcoms.mp3';
+      default: return '';
+    }
+  };
+
   return (
     <div className="flex flex-col h-[100dvh] overflow-hidden py-4 sm:py-8 px-4 relative">
+      <audio autoPlay loop src={getMusicPath(session.selectedGenre)} />
       {/* Header */}
       <div className="text-center z-10 mb-4 shrink-0">
         <motion.h2 

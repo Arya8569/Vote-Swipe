@@ -4,14 +4,14 @@ import { useAtom } from 'jotai';
 import { GENRE_MAP, OMDB_API_KEY, setGenreAndDeckAtom } from '../store/atom';
 import { Film } from 'lucide-react';
 
-const GENRE_ICONS = {
-  Action: '💥',
-  "Sci-Fi": '👽',
-  Horror: '🔪',
-  Comedy: '😂',
-  Drama: '🎭',
-  Romance: '❤️',
-  "Rom-Coms": '🥰'
+const GENRE_GIFS = {
+  Action: '/genregifs/action.gif',
+  "Sci-Fi": '/genregifs/scifigif.gif',
+  Horror: '/genregifs/horror.gif',
+  Comedy: '/genregifs/comedy.gif',
+  Drama: '/genregifs/drama.gif',
+  Romance: '/genregifs/romance.gif',
+  "Rom-Coms": '/genregifs/romcoms.gif'
 };
 
 export default function GenreScreen() {
@@ -59,7 +59,22 @@ export default function GenreScreen() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[100dvh] px-4 py-8">
+    <div className="flex flex-col items-center justify-center min-h-[100dvh] px-4 py-8 relative">
+      {/* Video Background */}
+      <div className="fixed inset-0 -z-10 bg-black pointer-events-none">
+        <video 
+          autoPlay 
+          loop 
+          muted 
+          playsInline
+          className="w-full h-full object-cover opacity-90"
+        >
+          <source src="/genreselectionvideo.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/50 via-transparent to-slate-950/50" />
+      </div>
+
       <AnimatePresence mode="wait">
         {!loading ? (
           <motion.div
@@ -83,7 +98,11 @@ export default function GenreScreen() {
                   onClick={() => handleGenreSelect(genre)}
                   className="flex flex-col items-center justify-center p-6 bg-white/5 hover:bg-white/10 backdrop-blur-lg border border-white/10 rounded-2xl transition-colors shadow-xl group"
                 >
-                  <span className="text-5xl mb-3 group-hover:scale-110 transition-transform">{GENRE_ICONS[genre]}</span>
+                  <img 
+                    src={GENRE_GIFS[genre]} 
+                    alt={genre} 
+                    className="w-16 h-16 mb-3 object-cover rounded-xl shadow-lg group-hover:scale-110 transition-transform" 
+                  />
                   <span className="text-lg font-bold text-white/90">{genre}</span>
                 </motion.button>
               ))}

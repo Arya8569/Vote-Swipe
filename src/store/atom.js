@@ -1,6 +1,6 @@
 import { atom } from 'jotai';
 
-export const OMDB_API_KEY = '881b7037';
+export const OMDB_API_KEY = import.meta.env.VITE_OMDB_API_KEY || '881b7037'; // Fallback just in case
 
 export const GENRE_MAP = {
   Action: ["Die Hard", "Mad Max: Fury Road", "The Matrix", "Terminator 2: Judgment Day", "Gladiator", "The Dark Knight", "Inception", "John Wick", "Avengers: Endgame", "Lethal Weapon", "Speed", "Aliens", "Predator", "Jurassic Park", "Mission: Impossible - Fallout"],

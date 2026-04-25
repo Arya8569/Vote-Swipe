@@ -89,34 +89,34 @@ export default function CardStack({ onFinish }) {
       </div>
 
       {/* Manual Controls */}
-      <div className="mt-8 flex items-center justify-center gap-6">
+      <div className="mt-4 sm:mt-8 flex items-center justify-center gap-3 sm:gap-6 pb-4 sm:pb-0">
         <button 
           onClick={handleUndo}
           disabled={currentIndex === 0}
-          className="p-3 rounded-full bg-white/5 border border-white/10 text-white/50 hover:bg-white/10 hover:text-white transition-colors disabled:opacity-30"
+          className="p-2 sm:p-3 rounded-full bg-white/5 border border-white/10 text-white/50 hover:bg-white/10 hover:text-white transition-colors disabled:opacity-30"
         >
-          <Undo2 size={24} />
+          <Undo2 className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
         
         <button 
           onClick={() => handleManualVote(0)}
-          className="p-4 rounded-full bg-red-500/10 border border-red-500/30 text-red-500 hover:bg-red-500/20 transition-colors"
+          className="p-3 sm:p-4 rounded-full bg-red-500/10 border border-red-500/30 text-red-500 hover:bg-red-500/20 transition-colors"
         >
-          <X size={32} />
+          <X className="w-6 h-6 sm:w-8 sm:h-8" />
         </button>
 
         <button 
           onClick={() => handleManualVote(3)}
-          className="p-4 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-500 hover:bg-sky-500/20 transition-colors"
+          className="p-3 sm:p-4 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-500 hover:bg-sky-500/20 transition-colors"
         >
-          <Heart size={32} />
+          <Heart className="w-6 h-6 sm:w-8 sm:h-8" />
         </button>
 
         <button 
           onClick={() => handleManualVote(1)}
-          className="p-4 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 hover:bg-emerald-500/20 transition-colors"
+          className="p-3 sm:p-4 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 hover:bg-emerald-500/20 transition-colors"
         >
-          <Check size={32} />
+          <Check className="w-6 h-6 sm:w-8 sm:h-8" />
         </button>
       </div>
     </div>

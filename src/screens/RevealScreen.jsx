@@ -4,6 +4,8 @@ import { useAtom } from 'jotai';
 import { sessionAtom, triggerRematchAtom } from '../store/atom';
 import confetti from 'canvas-confetti';
 import { Trophy, Star, Heart, X, Check, RefreshCcw, Medal } from 'lucide-react';
+import Beams from '../components/Beams';
+import BorderGlow from '../components/BorderGlow';
 
 export default function RevealScreen() {
   const [session] = useAtom(sessionAtom);
@@ -85,7 +87,19 @@ export default function RevealScreen() {
   const podium = rankedMovies.slice(0, 3);
 
   return (
-    <div className="min-h-[100dvh] py-12 px-4 overflow-y-auto">
+    <div className="min-h-[100dvh] py-12 px-4 overflow-y-auto relative">
+      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <Beams
+          beamWidth={2}
+          beamHeight={15}
+          beamNumber={12}
+          lightColor="#818cf8"
+          speed={2}
+          noiseIntensity={1.75}
+          scale={0.2}
+          rotation={0}
+        />
+      </div>
       <div className="max-w-4xl mx-auto flex flex-col items-center">
         
         {/* Winner Reveal */}
@@ -93,19 +107,32 @@ export default function RevealScreen() {
           initial={{ scale: 0.8, opacity: 0, y: 50 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           transition={{ type: "spring", damping: 20, stiffness: 100 }}
-          className="w-full max-w-md relative mb-16"
+          className="w-full max-w-md relative mb-16 z-10"
         >
           <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-yellow-500 text-black px-6 py-2 rounded-full font-bold flex items-center gap-2 z-20 shadow-[0_0_30px_rgba(234,179,8,0.5)]">
             <Trophy size={20} /> The Winner
           </div>
           
-          <div className="rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(99,102,241,0.4)] border-2 border-indigo-500/50 relative">
-            <img src={winner?.posterUrl} alt={winner?.title} className="w-full h-[600px] object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-8">
-              <h1 className="text-4xl font-extrabold text-white mb-2">{winner?.title}</h1>
-              <p className="text-white/80">{winner?.description}</p>
+          <BorderGlow
+            edgeSensitivity={30}
+            glowColor="40 80 80"
+            backgroundColor="transparent"
+            borderRadius={24}
+            glowRadius={40}
+            glowIntensity={1.0}
+            coneSpread={25}
+            animated={true}
+            colors={['#eab308', '#f59e0b', '#d97706']}
+            className="w-full h-full"
+          >
+            <div className="rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(234,179,8,0.2)] border-2 border-yellow-500/50 relative">
+              <img src={winner?.posterUrl} alt={winner?.title} className="w-full h-[400px] sm:h-[600px] object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-6 sm:p-8">
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-2">{winner?.title}</h1>
+                <p className="text-sm sm:text-base text-white/80 line-clamp-3 sm:line-clamp-none">{winner?.description}</p>
+              </div>
             </div>
-          </div>
+          </BorderGlow>
         </motion.div>
 
         {/* Podium Strip */}
@@ -116,34 +143,34 @@ export default function RevealScreen() {
           className="w-full mb-12"
         >
           <h3 className="text-2xl font-bold mb-6 text-center text-white/80 tracking-widest uppercase">The Podium</h3>
-          <div className="flex justify-center items-end gap-4 h-64">
+          <div className="flex justify-center items-end gap-2 sm:gap-4 h-56 sm:h-64">
             {/* 2nd Place */}
             {podium[1] && (
               <div className="flex flex-col items-center w-1/3 max-w-[200px]">
                 <img src={podium[1].posterUrl} className="w-full aspect-[2/3] object-cover rounded-t-xl opacity-80" />
-                <div className="w-full bg-slate-400 text-slate-900 font-bold py-3 text-center rounded-b-xl flex flex-col items-center">
-                  <span className="text-sm">2ND</span>
-                  <span className="text-xl">{podium[1].totalScore} pts</span>
+                <div className="w-full bg-slate-400 text-slate-900 font-bold py-2 sm:py-3 text-center rounded-b-xl flex flex-col items-center">
+                  <span className="text-xs sm:text-sm">2ND</span>
+                  <span className="text-base sm:text-xl leading-tight">{podium[1].totalScore} pts</span>
                 </div>
               </div>
             )}
             {/* 1st Place */}
             {podium[0] && (
-              <div className="flex flex-col items-center w-1/3 max-w-[220px] -translate-y-4">
+              <div className="flex flex-col items-center w-1/3 max-w-[220px] -translate-y-2 sm:-translate-y-4">
                 <img src={podium[0].posterUrl} className="w-full aspect-[2/3] object-cover rounded-t-xl shadow-[0_0_30px_rgba(234,179,8,0.3)] border-2 border-yellow-500" />
-                <div className="w-full bg-yellow-500 text-yellow-950 font-black py-4 text-center rounded-b-xl flex flex-col items-center">
-                  <span className="text-sm">1ST</span>
-                  <span className="text-2xl">{podium[0].totalScore} pts</span>
+                <div className="w-full bg-yellow-500 text-yellow-950 font-black py-3 sm:py-4 text-center rounded-b-xl flex flex-col items-center">
+                  <span className="text-xs sm:text-sm">1ST</span>
+                  <span className="text-lg sm:text-2xl leading-tight">{podium[0].totalScore} pts</span>
                 </div>
               </div>
             )}
             {/* 3rd Place */}
             {podium[2] && (
-              <div className="flex flex-col items-center w-1/3 max-w-[200px] translate-y-4">
+              <div className="flex flex-col items-center w-1/3 max-w-[200px] translate-y-2 sm:translate-y-4">
                 <img src={podium[2].posterUrl} className="w-full aspect-[2/3] object-cover rounded-t-xl opacity-60" />
-                <div className="w-full bg-orange-700 text-orange-100 font-bold py-2 text-center rounded-b-xl flex flex-col items-center">
-                  <span className="text-sm">3RD</span>
-                  <span className="text-lg">{podium[2].totalScore} pts</span>
+                <div className="w-full bg-orange-700 text-orange-100 font-bold py-1 sm:py-2 text-center rounded-b-xl flex flex-col items-center">
+                  <span className="text-xs sm:text-sm">3RD</span>
+                  <span className="text-sm sm:text-lg leading-tight">{podium[2].totalScore} pts</span>
                 </div>
               </div>
             )}

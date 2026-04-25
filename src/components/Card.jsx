@@ -51,7 +51,7 @@ export default function Card({ movie, onVote, isTop, index }) {
 
   return (
     <motion.div
-      className="absolute w-full h-full max-w-sm max-h-[600px] origin-bottom shadow-2xl rounded-3xl overflow-hidden bg-white/10 backdrop-blur-md border border-white/20"
+      className="absolute w-full h-full max-w-sm max-h-[65vh] sm:max-h-[600px] origin-bottom shadow-2xl rounded-3xl overflow-hidden bg-white/10 backdrop-blur-md border border-white/20"
       style={{
         x,
         y,
